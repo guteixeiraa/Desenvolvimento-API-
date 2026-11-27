@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "AutoPonto | Gestão de Veículos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Adicionar veículo",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/carros",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Volkswagen\",\n  \"modelo\": \"Golf\",\n  \"anoFabricacao\": 2020,\n  \"anoModelo\": 2021,\n  \"motorizacao\": \"1.4 TSI\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Ver veículos cadastrados",
+      "request": { "method": "GET", "url": "{{baseUrl}}/carros" }
+    },
+    {
+      "name": "3. Consultar veículo por ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/carros/{{id}}" }
+    },
+    {
+      "name": "4. Editar veículo",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/carros/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Volkswagen\",\n  \"modelo\": \"Golf GTI\",\n  \"anoFabricacao\": 2020,\n  \"anoModelo\": 2021,\n  \"motorizacao\": \"2.0 TSI\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Remover veículo",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/carros/{{id}}" }
+    }
+  ]
+}
